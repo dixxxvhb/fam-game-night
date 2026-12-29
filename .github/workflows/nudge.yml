@@ -1,5 +1,5 @@
 name: Nudge
-# Sends the day's notifications for "Are we there yet?" (public/there). Only runs Dec 29 and 30, 2026. Safe to delete after.
+# Sends the day's notifications for public/there. Safe to delete after Dec 30, 2026.
 on:
   push:
     branches: [nudge-queue]
@@ -9,22 +9,25 @@ on:
     - cron: '3-59/10 0-7 30 12 *'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: nudge
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   send:
     if: github.repository == 'dixxxvhb/fam-game-night'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: nudge
+      GIT_AUTHOR_EMAIL: nudge@users.noreply.github.com
+      GIT_COMMITTER_NAME: nudge
+      GIT_COMMITTER_EMAIL: nudge@users.noreply.github.com
     steps:
       - uses: actions/checkout@v4
         with:
           ref: nudge-queue
       - run: node send.mjs
-      - if: always()
-        run: |
-          git add sent.json 2>/dev/null || exit 0
-          git diff --cached --quiet && exit 0
-          git -c user.name=nudge -c user.email=nudge@users.noreply.github.com commit -qm "sent"
-          git pull -q --rebase && git push -q
+      - if: ${{ !cancelled() }}
+        run: if [ -f more ]; then gh workflow run nudge.yml --ref nudge-queue; fi
