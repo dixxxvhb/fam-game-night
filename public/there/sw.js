@@ -1,5 +1,5 @@
 // Are we there yet? Opens with no signal, and hands Lenny's notes to the lock screen.
-const C='awty-d13191a6',F=['./','index.html','day.bin','icon.png','manifest.json'],H={"./": "a59dc0ba10ceaaa4", "index.html": "a59dc0ba10ceaaa4", "day.bin": "b179d02f3d1e19c1"},keep=()=>caches.open('awty-keep');
+const C='awty-e0a57fad',F=['./','index.html','day.bin','icon.png','manifest.json'],H={"./": "a59dc0ba10ceaaa4", "index.html": "a59dc0ba10ceaaa4", "day.bin": "8e33db358c8b05fa"},keep=()=>caches.open('awty-keep');
 // the server can hand out a new worker and an old page for a few minutes after a ship. Only keep the page this worker was built with.
 const same=async(f,r)=>!H[f]||[...new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('').startsWith(H[f]);
 const fill=async()=>{const c=await caches.open(C),need=async f=>{if(await c.match(f))return;const r=await fetch(new Request(f,{cache:'reload'}));if(!r.ok||!await same(f,r.clone()))throw new Error('not yet '+f);await c.put(f,r)};await Promise.all(['./','day.bin'].map(need));Promise.allSettled(F.map(need))};
