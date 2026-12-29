@@ -1,5 +1,5 @@
 // Are we there yet? Opens with no signal, and hands Lenny's notes to the lock screen.
-const C='awty-29f326be',F=['./','index.html','day.bin','icon.png','manifest.json'],keep=()=>caches.open('awty-keep');
+const C='awty-baaf00ce',F=['./','index.html','day.bin','icon.png','manifest.json'],keep=()=>caches.open('awty-keep');
 const fill=async()=>{const c=await caches.open(C),need=async f=>await c.match(f)||c.add(new Request(f,{cache:'reload'}));await Promise.all(['./','day.bin'].map(need));Promise.allSettled(F.map(need))};
 self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('awty-')&&x!==C&&x!=='awty-keep').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
