@@ -76,3 +76,6 @@ Polly's Interrogation (brief: `docs/plans/2026-10-31-bluff-v2.md`). Bluff left t
 
 ## Deploy
 Push to `main` → GitHub Actions → Pages (secrets `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` = figgg's URL + publishable key). Verify with `gh run list --limit 1`.
+
+## Also on this site: `public/there/`
+Dixon's travel day app (2026-12-29), nothing to do with Game Night. Static and prebuilt: the page is encrypted (`day.bin`) and the key is only in his link. `.github/workflows/nudge.yml` sends its notifications from the `nudge-queue` branch on Dec 29 and 30, 2026 only. After the trip, the workflow and that branch can go.

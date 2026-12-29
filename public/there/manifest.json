@@ -1,0 +1,16 @@
+{
+ "name": "Are we there yet?",
+ "short_name": "There yet?",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1766c2",
+ "theme_color": "#26292f",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
