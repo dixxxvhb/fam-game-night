@@ -1,0 +1,30 @@
+name: Nudge
+# Sends the day's notifications for "Are we there yet?" (public/there). Only runs Dec 29 and 30, 2026. Safe to delete after.
+on:
+  push:
+    branches: [nudge-queue]
+  workflow_dispatch:
+  schedule:
+    - cron: '3-59/10 14-23 29 12 *'
+    - cron: '3-59/10 0-7 30 12 *'
+permissions:
+  contents: write
+concurrency:
+  group: nudge
+  cancel-in-progress: false
+jobs:
+  send:
+    if: github.repository == 'dixxxvhb/fam-game-night'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nudge-queue
+      - run: node send.mjs
+      - if: always()
+        run: |
+          git add sent.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git -c user.name=nudge -c user.email=nudge@users.noreply.github.com commit -qm "sent"
+          git pull -q --rebase && git push -q
