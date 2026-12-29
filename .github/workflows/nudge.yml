@@ -19,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      LOOK_MIN: 1
       GH_TOKEN: ${{ github.token }}
       GIT_AUTHOR_NAME: nudge
       GIT_AUTHOR_EMAIL: nudge@users.noreply.github.com
